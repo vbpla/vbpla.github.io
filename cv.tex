@@ -1,0 +1,183 @@
+\documentclass[11pt,a4paper]{article}
+
+% --- Packages ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{newpxtext, newpxmath}
+
+% --- Colors ---
+\definecolor{accent}{HTML}{1F3A93}
+
+% --- Hyperref setup ---
+\hypersetup{
+    colorlinks=true,
+    linkcolor=accent,
+    urlcolor=accent,
+    citecolor=accent
+}
+
+% --- Section formatting ---
+\titleformat{\section}
+  {\Large\bfseries\color{accent}}
+  {}{0pt}{}[\vspace{-6pt}\rule{\textwidth}{0.6pt}]
+\titlespacing*{\section}{0pt}{14pt}{8pt}
+
+\titleformat{\subsection}
+  {\normalsize\bfseries}
+  {}{0pt}{}
+\titlespacing*{\subsection}{0pt}{8pt}{2pt}
+
+% --- Custom commands ---
+% Entry header: \entry{Institution}{Location}{Role}{Dates}
+\newcommand{\entry}[4]{%
+    \noindent\textbf{#1} \hfill #2 \\
+    \textit{#3} \hfill \textit{#4}\par\vspace{2pt}
+}
+
+% Education entry: \edu{Institution}{Location}{Degree (Grade)}{Dates}{Thesis}{Supervisor}
+\newcommand{\edu}[6]{%
+    \noindent\textbf{#1} \hfill #2 \\
+    \textit{#3} \hfill \textit{#4} \\
+    Thesis: \textit{#5} \\
+    Supervisor: #6\par\vspace{4pt}
+}
+
+\newcommand{\edumin}[4]{%
+    \noindent\textbf{#1} \hfill #2 \\
+    \textit{#3} \hfill \textit{#4}
+}
+
+% Tighter itemize
+\setlist[itemize]{leftmargin=1.4em,topsep=2pt,itemsep=1pt,parsep=0pt}
+
+% Remove paragraph indentation
+\setlength{\parindent}{0pt}
+
+% --- Document ---
+\begin{document}
+\pagestyle{empty}
+
+% --- Header ---
+\begin{center}
+    {\huge\bfseries Víctor Bresó Pla}\\[6pt]
+    \small
+    \href{mailto:vbresopla@fas.harvard.edu}{vbresopla@fas.harvard.edu}
+    \, $\diamond$ \,  +1 (617) 359-8744 \, $\diamond$ \, \href{https://scholar.google.com/citations?user=We574MkAAAAJ}{Google Scholar} $\diamond$ \, \href{https://github.com/vbpla}{GitHub}
+\end{center}
+
+% --- Experience ---
+\section*{Research Experience}
+
+\entry{Harvard University}{Cambridge MA, USA}
+      {Postdoctoral Researcher}{2025 -- Exp. 2027}
+\begin{itemize}
+    \item Co-developed HEP-Ex-Bench, a benchmark for autonomous experimental physics analyses that uses simulated datasets with a diverse set of ground truths to assess accuracy and robustness.
+    \item Led the development of an agentic AI system for paper evaluation that decomposes a document into a set of claims and analyzes whether each of them contains errors from a fixed set of categories. The project won the inaugural MIT CSAIL Agentic AI Hackathon.     
+    \item Developed an empirical description of neural scaling laws based on the linear-region structure of trained ReLU networks. 
+    \item Led a detailed analysis comparing equivariant neural networks and pretraining methods for a variety of particle physics tasks.
+    \item Conducted a systematic study of neural scaling laws on particle physics datasets, identifying a simple relation between the scaling exponents and physics parameters.
+    \item Currently working on several projects with the goal of developing effective foundation models for science with a low parameter count, identifying data features that enable transfer learning and machine learning algorithms for multiple particle physics experiments.
+    %\item Led a team to build a multi-agent system to detect subtle errors in AI-generated scientific papers.
+\end{itemize}
+
+\entry{University of Heidelberg}{Heidelberg, Germany}
+      {Postdoctoral Researcher}{2023 -- 2025}
+\begin{itemize}
+    \item Published four papers on machine learning applications for collider physics, including amplitude learning, simulation-based inference, jet tagging, and event generation.
+    \item Published two papers on the potential of future neutrino experiments as a probe of new physics.
+    \item Developed the Lorentz-Equivariant Geometric Algebra Transformer (L-GATr), a state-of-the-art and scalable neural network architecture for particle physics tasks that achieves excellent performance while being trained using as little as 10\% of the available training data.
+    \item Developed ML methods that reduced the number of expensive particle physics computations required to reach a target accuracy by several orders of magnitude.
+    \item Collaboration with Qualcomm AI researchers to adapt cutting-edge AI tools to particle physics.
+\end{itemize}
+
+\entry{Universitat de València}{Valencia, Spain}
+      {PhD Student}{2019 -- 2023}
+\begin{itemize}
+    \item Published two papers on new-physics searches using LHC and neutrino measurements.
+    \item Intensive use of effective field theories (EFT), statistical analysis, and global fits.
+    \item Research stay at the University of Heidelberg under Dr.\ Tilman Plehn on machine learning applications for collider physics.
+    \item Research stay at IJCLab under Dr.\ Adam Falkowski developing a theoretical tool for the EFT description of neutrino oscillation observables.
+\end{itemize}
+
+% --- Publications ---
+\section*{Publications}
+\begin{itemize}
+    \item \textbf{HEP-Ex-Bench: Evaluating Agentic Performance in High Energy Physics Experiment Data Analyses with Sealed Worlds.} Nov{\'a}k, A., Zhao, Y., Garcia, D., Moreno, E.,  Krupa, J., Bresó Pla, V., Bright-Thonney, S., Heinrich, L., Kagan, M., \& Harris, P \textit{Submitted to Nature Machine Intelligence.} \href{https://arxiv.org/abs/2611.28194}{arXiv:2611.28194 [physics.data-an]}  
+    \item \textbf{Understanding Network Size Scaling through Linear Region Geometry.} Bresó Pla, V., García, D., \& Ruehle, F. \textit{Submitted to ICLR 2027.} 
+    \item \textbf{Towards Benchmarking Autonomous Physics-Analysis Agents.} García, D., Bresó Pla, V., Novak, A., Moreno, E., Krupa, J., Bright-Thonney, S., Kagan, M., Harris, P., \& Zhao, Y. \textit{Contribution to NeurIPS 2026 Workshop AIDaR.} 
+    \item \textbf{Explicit or Implicit? Encoding Physics at the Precision Frontier.} Bresó Pla, V., Greif, K., Mikuni, V., Nachman, B., Plehn, T., Wamorkar, T., \& Whiteson, D. \textit{Phys. Rev. D 114, 036034 (2026).}  \href{https://arxiv.org/abs/2603.08802 }{arXiv:2603.08802  [hep-ph]}.
+    \item \textbf{Scaling laws for amplitude surrogates.} Bahl, H., Bresó Pla, V., Butter, A., \& Iturriza, J. \textit{Submitted to SciPost Physics.} \href{https://arxiv.org/abs/2601.13308}{arXiv:2601.13308 [hep-ph]}.
+    \item \textbf{EFT analysis of new physics at COHERENT with Dirac neutrinos.} Bresó Pla, V., Cruz-Alzaga, S., González Alonso, M., \& Prakash, S. \textit{JHEP 12 (2025) 007.} \href{https://arxiv.org/abs/2505.01275}{arXiv:2505.01275 [hep-ph]}.
+    \item \textbf{Muon-decay parameters from COHERENT.} Bresó Pla, V., Cruz-Alzaga, S., González Alonso, M., \& Prakash, S. \textit{Phys.Rev.Lett. 135 (2025) 13.} \href{https://arxiv.org/abs/2502.18175}{arXiv:2502.18175 [hep-ph]}.
+    \item \textbf{Interpolating amplitudes.} Bresó Pla, V., Heinrich, G., Magerya, V., \& Olsson, A. \textit{SciPost Phys. 19 (2025) 5, 123.} \href{https://arxiv.org/abs/2412.09534}{arXiv:2412.09534 [hep-ph]}.
+    \item \textbf{A Lorentz-Equivariant Transformer for All of the LHC.} Brehmer, J., Bresó Pla, V., de Haan, P., Plehn, T., Qu, H., Spinner, J., \& Thaler, J. \textit{SciPost Physics 19, 108 (2025).} \href{https://arxiv.org/abs/2411.00446}{arXiv:2411.00446 [hep-ph]}.
+    \item \textbf{Advancing Tools for Simulation-Based Inference.} Bahl, H., Bresó Pla, V., De Crescenzo, G., \& Plehn, T. \textit{SciPost Phys.Core 8 (2025) 060.} \href{https://arxiv.org/abs/2410.07315}{arXiv:2410.07315 [hep-ph]}.
+    \item \textbf{Lorentz-Equivariant Geometric Algebra Transformers for High-Energy Physics.} Spinner, J., Bresó Pla, V., de Haan, P., Plehn, T., Thaler, J., \& Brehmer, J. \textit{Advances in Neural Information Processing Systems 37 (NeurIPS 2024).} \href{https://arxiv.org/abs/2405.14806}{arXiv:2405.14806 [physics.data-an]}.
+    \item \textbf{EFT for New Physics at COHERENT.} Bresó Pla, V., Falkowski, A., González Alonso, M., \& Monsálvez Pozo, K. \textit{JHEP} 05 (2023) 074. \href{https://arxiv.org/abs/2301.07036}{arXiv:2301.07036 [hep-ph]}.
+    \item \textbf{$A_{FB}$ in the SMEFT: precision Z physics at the LHC.} Bresó Pla, V., Falkowski, A., \& González Alonso, M. \textit{JHEP} 08, 21 (2021). \href{https://arxiv.org/abs/2103.12074}{arXiv:2103.12074 [hep-ph]}.
+\end{itemize}
+
+% --- Conferences ---
+\section*{Conferences and Workshops}
+\begin{itemize}
+    \item \textbf{Summit for AI Institutes Leadership (SAIL) 2026}, San Diego, CA, USA, Nov.\ 2026. Poster: \textit{Understanding Network Size Scaling through Linear Region Geometry}.
+    \item \textbf{2026 IAIFI Summer Workshop}, Cambridge, MA, USA, Aug.\ 2026. Poster: \textit{Explicit or Implicit? Encoding Physics at the Precision Frontier}.
+    \item \textbf{2026 Conference on Physics and AI (PAI26)}, Stanford, CA, USA, Jun.\ 2026. Poster: \textit{Predictable scaling for amplitude surrogates}.
+    \item \textbf{Aspen Center for Physics Summer Program 2026}, Aspen, USA, May 2026. Talk: \textit{Limitations of agentic systems for scientific research.}
+    \item \textbf{European AI for Fundamental Physics Conference (EuCAIFCon) 2025}, Heidelberg, Germany, May 2025. Talk: \textit{A Lorentz-Equivariant Transformer for All of the LHC}.
+    \item \textbf{ML4Jets 2024}, Paris, France, Nov.\ 2024. Talk: \textit{Jet Tagging with Lorentz-Equivariant Geometric Algebra Transformers.}
+    \item \textbf{Aspen Center for Physics Summer Program 2024}, Aspen, USA, May 2024. Talk: \textit{Lorentz-Equivariant Geometric Algebra Transformers for High-Energy Physics.}
+    \item \textbf{European AI for Fundamental Physics Conference (EuCAIFCon) 2024}, Amsterdam, Netherlands, Apr.\ 2024. Poster: \textit{Lorentz-Equivariant Geometric Algebra Transformers for High-Energy Physics.}
+    \item \textbf{Magnificent CEvNS 2023}, Munich, Germany, Mar.\ 2023. Talk: \textit{EFT analysis of New Physics at COHERENT.}
+    \item \textbf{ICHEP 2022}, Bologna, Italy, Jul.\ 2022. Talk: \textit{EFT analysis of neutrino oscillation data.}
+    \item \textbf{32nd Rencontres de Blois}, Blois, France, Oct.\ 2021. Talk: \textit{Forward-backward asymmetry in the SMEFT: the LHC as a Z-physics laboratory.}
+    \item \textbf{HEFT 2021}, Hefei, China (remote), Apr.\ 2021. Talk: \textit{Forward-backward asymmetry in the SMEFT: the LHC as a Z-physics laboratory.}
+\end{itemize}
+
+% --- Education ---
+\section*{Education}
+
+\edu{Universitat de València}{Valencia, Spain}
+    {PhD in Theoretical Physics --- Cum Laude}{2019--2023}
+    {Precision measurements with the LHC and low-energy experiments: a model independent analysis.}
+    {Dr.\ Martín González Alonso}
+
+\edumin{Universitat de València}{Valencia, Spain}
+    {M.Sc.\ in Advanced Physics --- Grade 9.33}{2018--2019}
+
+\edumin{Universitat de València}{Valencia, Spain}
+    {B.Sc.\ in Physics --- Grade 9.10}{2014--2018}
+
+\section*{Mentoring and Academic Service}
+\begin{itemize}
+    \item Currently mentoring a student on a project that studies data features that are valuable for transfer learning.
+    \item Currently coordinating the IAIFI Lunch Discussions, where I lead discussions and debates on timely topics within the field of AI for Science.
+    \item Supervision of a PhD student on a project of neural scaling laws for amplitude surrogates.
+    \item Teaching assistant: Quantum Physics II (3rd year, 2022--2023); Mathematical Methods II (2nd year, 2021--2022); Physics I (Chemistry, 2020--2021); General Physics I (Maths--Physics double degree, 2020--2021).
+    \item Co-organization of the GenT workshop on Precision probes of New Physics 2019 and the Young Scientists Meeting of the CRC TRR 257.
+\end{itemize}
+
+% --- Doctorate Schools ---
+\section*{Awards}
+\begin{itemize}
+    \item Winner of the first Agentic AI Hackathon organized by MIT CSAIL.
+    \item Recipient of a postdoctoral fellowship by the Real Colegio Complutense at Harvard University (RCCHU), affiliated with the Department of Physics at Harvard University.
+    \item Recipient of a postdoctoral position from the Collaborative Research Center TRR 257B, affiliated with the Institute for Theoretical Physics at the University of Heidelberg.
+    \item Recipient of the PhD FPU grant FPU18/01340, affiliated with Instituto de Física Corpuscular (CSIC--UV).
+\end{itemize}
+
+% --- Skills ---
+\section*{Skills}
+\begin{itemize}
+    \item \textbf{Programming:} Python, Matlab, C++, Wolfram Mathematica, \LaTeX
+    \item \textbf{Machine Learning and Scientific Computing:} PyTorch, TensorFlow, Pandas
+    \item \textbf{Physics Simulation Software:} MadGraph5\_aMC@NLO, DYTurbo
+    \item \textbf{Languages:} Spanish, English, German, Catalan
+\end{itemize}
+
+\end{document}
